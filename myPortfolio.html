@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shreejal Raj Shakya — UI/UX Designer</title>
+<meta name="description" content="Portfolio of Shreejal Raj Shakya, a UI/UX designer from Lalitpur, Nepal with a frontend development background." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --black: #080808;
+  --red: #e41c1c;
+  --red-dim: #9e1010;
+  --red-glow: rgba(228,28,28,0.22);
+  --white: #f5f0ee;
+  --gray: #111111;
+  --gray-mid: #2e2e2e;
+  --gray-light: #555;
+  --text-muted: #888;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --gutter: clamp(24px, 5vw, 60px);
+  --section-pad: clamp(72px, 10vw, 120px);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; cursor:none; }
+body { background:var(--black); color:var(--white); font-family:var(--font-body); font-weight:300; overflow-x:hidden; line-height:1.6; }
+
+/* CURSOR */
+.cursor { position:fixed; top:0; left:0; pointer-events:none; z-index:9999; mix-blend-mode:difference; }
+.cursor-dot { width:8px; height:8px; background:var(--red); border-radius:50%; position:absolute; transform:translate(-50%,-50%); }
+.cursor-ring { width:36px; height:36px; border:1px solid var(--white); border-radius:50%; position:absolute; transform:translate(-50%,-50%); transition:all 0.18s cubic-bezier(.25,.46,.45,.94); }
+.cursor-ring.hovered { width:60px; height:60px; border-color:var(--red); background:var(--red-glow); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:var(--black); }
+::-webkit-scrollbar-thumb { background:var(--red); }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:24px var(--gutter); transition:all 0.4s; }
+nav.scrolled { background:rgba(8,8,8,0.95); backdrop-filter:blur(12px); }
+nav::after { content:''; position:absolute; bottom:0; left:var(--gutter); right:var(--gutter); height:1px; background:linear-gradient(90deg,transparent,var(--gray-mid),transparent); }
+.nav-logo { font-family:var(--font-display); font-size:1.8rem; letter-spacing:0.08em; color:var(--white); text-decoration:none; display:flex; align-items:center; gap:4px; }
+.nav-logo span { color:var(--red); }
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a { font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; transition:color 0.2s; position:relative; }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--red); transition:width 0.3s; }
+.nav-links a:hover { color:var(--white); }
+.nav-links a:hover::after { width:100%; }
+
+/* HERO */
+.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:calc(var(--section-pad) + 20px) var(--gutter) 72px; position:relative; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; pointer-events:none; }
+.hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(228,28,28,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(228,28,28,0.05) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%); -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%); }
+.hero-orb { position:absolute; border-radius:50%; filter:blur(100px); animation:float 8s ease-in-out infinite; }
+.hero-orb-1 { width:600px; height:600px; background:radial-gradient(circle,rgba(228,28,28,0.18) 0%,transparent 70%); top:-200px; right:-100px; }
+.hero-orb-2 { width:400px; height:400px; background:radial-gradient(circle,rgba(228,28,28,0.1) 0%,transparent 70%); bottom:-100px; left:100px; animation-delay:-4s; }
+@keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.05)} }
+
+.availability { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:#4caf50; margin-bottom:20px; opacity:0; animation:fadeUp 0.8s forwards 0.1s; }
+.availability-dot { width:6px; height:6px; background:#4caf50; border-radius:50%; animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(76,175,80,0.4)} 50%{opacity:0.7;box-shadow:0 0 0 6px rgba(76,175,80,0)} }
+
+.hero-eyebrow { font-family:var(--font-mono); font-size:0.75rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--red); margin-bottom:20px; opacity:0; animation:fadeUp 0.8s forwards 0.3s; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:40px; height:1px; background:var(--red); }
+
+.hero-title { font-family:var(--font-display); font-size:clamp(5rem,13vw,14rem); line-height:0.9; letter-spacing:-0.01em; margin-bottom:clamp(20px,3vw,32px); opacity:0; animation:fadeUp 0.9s forwards 0.5s; }
+.line-red { color:var(--red); }
+.line-outline { -webkit-text-stroke:1px var(--white); color:transparent; }
+
+.hero-sub { max-width:440px; font-size:1rem; color:var(--text-muted); line-height:1.85; margin-bottom:clamp(32px,4vw,48px); opacity:0; animation:fadeUp 0.9s forwards 0.7s; }
+
+.hero-cta { display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; opacity:0; animation:fadeUp 0.9s forwards 0.9s; }
+
+.hero-scroll { position:absolute; bottom:32px; right:var(--gutter); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0; animation:fadeUp 1s forwards 1.3s; }
+.hero-scroll span { font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--text-muted); writing-mode:vertical-rl; }
+.scroll-line { width:1px; height:60px; background:linear-gradient(var(--red),transparent); animation:scrollLine 2s ease-in-out infinite; }
+@keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 50.1%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+/* BUTTONS */
+.btn-primary { background:var(--red); color:var(--white); padding:15px 38px; font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; border:none; display:inline-block; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); transition:background 0.2s,transform 0.2s; cursor:none; }
+.btn-primary:hover { background:var(--red-dim); transform:translateY(-2px); }
+.btn-ghost { color:var(--text-muted); font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:color 0.2s; cursor:none; }
+.btn-ghost:hover { color:var(--white); }
+.btn-ghost svg { transition:transform 0.3s; }
+.btn-ghost:hover svg { transform:translateX(4px); }
+
+/* STATS */
+.stats-strip { border-top:1px solid var(--gray-mid); border-bottom:1px solid var(--gray-mid); padding:clamp(28px,4vw,40px) var(--gutter); display:grid; grid-template-columns:repeat(5,1fr); background:#111; }
+.stat-item { padding:0 clamp(20px,3vw,40px); border-right:1px solid var(--gray-mid); }
+.stat-item:first-child { padding-left:0; }
+.stat-item:last-child { border-right:none; }
+.stat-number { font-family:var(--font-display); font-size:3.5rem; line-height:1; color:var(--red); display:inline-block; }
+.stat-sup { font-family:var(--font-display); font-size:2rem; line-height:1; color:var(--red); display:inline-block; vertical-align:top; margin-left:2px; }
+.stat-label { font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); margin-top:8px; display:block; }
+
+/* SECTIONS */
+section { padding:var(--section-pad) var(--gutter); }
+.section-label { font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--red); margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+.section-label::after { content:''; flex:1; max-width:60px; height:1px; background:var(--red); }
+.section-title { font-family:var(--font-display); font-size:clamp(3rem,6vw,5.5rem); line-height:0.9; letter-spacing:0.02em; margin-bottom:clamp(36px,5vw,60px); }
+
+/* WORK */
+.work-section { background:var(--black); }
+.work-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:2px; }
+.project-card { position:relative; overflow:hidden; background:var(--gray); cursor:none; color:inherit; text-decoration:none; }
+.project-card:nth-child(1) { grid-column:span 8; }
+.project-card:nth-child(2) { grid-column:span 4; }
+.project-card:nth-child(3) { grid-column:span 4; }
+.project-card:nth-child(4) { grid-column:span 8; }
+.project-card { display:flex; flex-direction:column; }
+.project-visual { aspect-ratio:4/3; position:relative; overflow:hidden; flex:1; }
+.project-card:nth-child(2) .project-visual,
+.project-card:nth-child(3) .project-visual { aspect-ratio:auto; }
+.project-shots { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; background:#0a0a0a; }
+.project-shots img { width:100%; height:100%; min-height:0; object-fit:cover; object-position:top left; border-radius:3px; display:block; transition:transform 0.6s cubic-bezier(.25,.46,.45,.94); }
+.project-shots img:nth-child(3) { object-position:50% 38%; }
+.project-card:hover .project-shots img { transform:scale(1.03); }
+.project-card:nth-child(1) .project-overlay { background:linear-gradient(to top,rgba(8,8,8,0.94) 0%,rgba(8,8,8,0.55) 22%,transparent 42%); }
+.project-overlay { z-index:1; }
+.project-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.project-card:nth-child(1) .project-placeholder { background:linear-gradient(135deg,#0e0e0e,#161616); }
+.project-card:nth-child(2) .project-placeholder { background:linear-gradient(135deg,#0c0c0c,#141414); }
+.project-card:nth-child(3) .project-placeholder { background:linear-gradient(135deg,#101010,#181818); }
+.project-card:nth-child(4) .project-placeholder { background:linear-gradient(135deg,#0d0d0d,#151515); }
+.project-mockup { font-family:var(--font-display); font-size:clamp(2.5rem,5.5vw,5.5rem); color:rgba(228,28,28,0.07); letter-spacing:0.1em; user-select:none; }
+.project-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(8,8,8,0.97) 0%,rgba(8,8,8,0.3) 50%,transparent 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(20px,2.5vw,32px); transform:translateY(8px); transition:transform 0.4s cubic-bezier(.25,.46,.45,.94); }
+.project-card:hover .project-overlay { transform:translateY(0); }
+.project-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.project-tag { font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--red); padding:4px 10px; border:1px solid rgba(228,28,28,0.3); background:rgba(228,28,28,0.08); }
+.project-name { font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.4rem); line-height:1; letter-spacing:0.03em; }
+.project-desc { font-size:0.83rem; color:var(--text-muted); margin-top:8px; opacity:0; transform:translateY(6px); transition:all 0.4s 0.05s; }
+.project-card:hover .project-desc { opacity:1; transform:translateY(0); }
+.project-arrow { position:absolute; top:24px; right:24px; width:40px; height:40px; background:var(--red); clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); display:flex; align-items:center; justify-content:center; opacity:0; transform:scale(0.8); transition:all 0.3s; }
+.project-card:hover .project-arrow { opacity:1; transform:scale(1); }
+
+
+/* PROCESS */
+.process-section { background:#111; position:relative; overflow:hidden; }
+.process-section::before { content:'PROCESS'; position:absolute; right:-40px; top:50%; transform:translateY(-50%) rotate(90deg); font-family:var(--font-display); font-size:12rem; color:rgba(228,28,28,0.025); pointer-events:none; white-space:nowrap; }
+.process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+.process-card { background:var(--black); padding:clamp(32px,4vw,48px) clamp(24px,3vw,36px); position:relative; overflow:hidden; transition:background 0.3s; cursor:none; }
+.process-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform 0.4s; }
+.process-card:hover::before { transform:scaleX(1); }
+.process-card:hover { background:#0c0c0c; }
+.process-num { font-family:var(--font-display); font-size:5rem; line-height:1; color:rgba(228,28,28,0.1); margin-bottom:24px; transition:color 0.3s; }
+.process-card:hover .process-num { color:rgba(228,28,28,0.2); }
+.process-title { font-family:var(--font-display); font-size:1.6rem; letter-spacing:0.05em; margin-bottom:16px; }
+.process-text { font-size:0.83rem; color:var(--text-muted); line-height:1.85; }
+
+/* TOOLS MARQUEE */
+.tools-section { background:var(--black); }
+.tools-marquee-wrapper { overflow:hidden; margin:0 calc(var(--gutter) * -1); border-top:1px solid var(--gray-mid); border-bottom:1px solid var(--gray-mid); }
+.tools-track { display:flex; width:max-content; }
+.tools-track-1 { animation:marquee 45s linear infinite; }
+.tools-track-2 { animation:marquee 45s linear infinite reverse; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.tool-chip { display:flex; align-items:center; gap:12px; padding:18px 32px; border-right:1px solid var(--gray-mid); white-space:nowrap; font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); }
+.tool-dot { width:6px; height:6px; background:var(--red); border-radius:50%; opacity:0.6; }
+
+/* ABOUT */
+.about-section { background:#111; }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(48px,7vw,80px); align-items:center; }
+.portrait-frame { position:relative; aspect-ratio:3/4; max-width:400px; }
+.portrait-bg { position:absolute; inset:0; background:linear-gradient(135deg,var(--gray-mid),var(--black)); clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px)); }
+.portrait-inner { position:absolute; inset:2px; background:#1a1a1a; clip-path:polygon(0 0,calc(100% - 23px) 0,100% 23px,100% 100%,23px 100%,0 calc(100% - 23px)); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.portrait-initials { font-family:var(--font-display); font-size:8rem; color:rgba(228,28,28,0.1); letter-spacing:0.1em; user-select:none; }
+.portrait-accent { position:absolute; top:-16px; right:-16px; width:80px; height:80px; border:2px solid var(--red); clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px)); }
+.portrait-label { position:absolute; bottom:-20px; left:-20px; background:var(--red); padding:12px 20px; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); }
+.portrait-label span { font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; }
+.about-bio { font-size:1rem; line-height:1.85; color:var(--text-muted); margin-bottom:28px; }
+.about-bio strong { color:var(--white); font-weight:500; }
+
+
+/* CONTACT */
+.contact-section { background:var(--black); position:relative; overflow:hidden; text-align:center; }
+.contact-section::before { content:''; position:absolute; top:-200px; left:50%; transform:translateX(-50%); width:800px; height:800px; background:radial-gradient(circle,rgba(228,28,28,0.06) 0%,transparent 70%); pointer-events:none; }
+.contact-title { font-family:var(--font-display); font-size:clamp(4rem,10vw,9rem); line-height:0.9; margin-bottom:24px; }
+.contact-title .outline { -webkit-text-stroke:1px rgba(255,255,255,0.25); color:transparent; }
+.contact-sub { font-size:1rem; color:var(--text-muted); max-width:500px; margin:0 auto clamp(32px,4vw,48px); }
+.contact-email { display:inline-block; font-family:var(--font-display); font-size:clamp(1.5rem,3.5vw,2.8rem); letter-spacing:0.05em; color:var(--white); text-decoration:none; position:relative; transition:color 0.3s; }
+.contact-email::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--red); transform:scaleX(0); transform-origin:center; transition:transform 0.4s; }
+.contact-email:hover { color:var(--red); }
+.contact-email:hover::after { transform:scaleX(1); }
+.contact-socials { display:flex; justify-content:center; gap:12px 16px; margin-top:clamp(40px,5vw,60px); flex-wrap:wrap; }
+.social-link { font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; padding:12px 24px; border:1px solid var(--gray-mid); clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); transition:all 0.2s; cursor:none; }
+.social-link:hover { color:var(--white); border-color:var(--red); background:rgba(228,28,28,0.08); }
+
+/* FOOTER */
+footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:32px var(--gutter); display:flex; justify-content:space-between; align-items:center; }
+.footer-copy { font-family:var(--font-mono); font-size:0.63rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted); }
+.footer-right { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 32px; }
+.footer-right a { font-family:var(--font-mono); font-size:0.63rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; transition:color 0.2s; }
+.footer-right a:hover { color:var(--red); }
+
+/* NOISE */
+.noise { position:fixed; inset:0; pointer-events:none; z-index:9998; opacity:0.025; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:128px; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(40px); transition:opacity 0.8s cubic-bezier(.25,.46,.45,.94),transform 0.8s cubic-bezier(.25,.46,.45,.94); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:0.1s; }
+.reveal-delay-2 { transition-delay:0.2s; }
+.reveal-delay-3 { transition-delay:0.3s; }
+
+/* SECTION LABEL CENTERED */
+.label-center { justify-content:center; }
+.label-center::after { display:none; }
+
+/* MOBILE */
+@media (max-width:900px) {
+  nav { padding-top:18px; padding-bottom:18px; }
+  .nav-links { gap:20px; }
+  .stats-strip { grid-template-columns:repeat(2,1fr); }
+  .stat-item { padding:20px 16px; }
+  .stat-item:nth-child(odd) { padding-left:0; }
+  .stat-item:nth-child(even) { border-right:none; }
+  .stat-item:nth-child(-n+4) { border-bottom:1px solid var(--gray-mid); }
+  .stat-item:last-child { grid-column:span 2; padding-left:0; }
+  .work-grid { grid-template-columns:1fr; }
+  .project-card:nth-child(n) { grid-column:span 1 !important; }
+  .project-card:nth-child(n) .project-visual { aspect-ratio:4/3; }
+  .process-grid { grid-template-columns:1fr 1fr; }
+  .about-grid { grid-template-columns:1fr; }
+  .hero-scroll { display:none; }
+  footer { flex-direction:column; gap:20px; text-align:center; }
+}
+@media (max-width:560px) {
+  .process-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .hero-cta .btn-primary { width:100%; text-align:center; }
+  .stat-number { font-size:2.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="cursor"><div class="cursor-dot" id="dot"></div><div class="cursor-ring" id="ring"></div></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">SRS<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+  </div>
+  <div class="availability"><span class="availability-dot"></span>Available for projects — 2026</div>
+  <p class="hero-eyebrow">UI/UX Designer · Lalitpur, Nepal</p>
+  <h1 class="hero-title">
+    <span class="line-red">Design</span><br>
+    <span class="line-outline">Beyond</span><br>
+    <span>Limits</span>
+  </h1>
+  <p class="hero-sub">A UI/UX designer with a frontend developer’s background — turning product requirements into user flows, prototypes, and polished interfaces that are built to ship.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn-primary">View Work</a>
+    <a href="#contact" class="btn-ghost">Let's Talk
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><span class="stat-number" data-target="4">0</span><span class="stat-sup">+</span><span class="stat-label">Years Experience</span></div>
+  <div class="stat-item"><span class="stat-number" data-target="4">0</span><span class="stat-label">Projects</span></div>
+  <div class="stat-item"><span class="stat-number" data-target="3">0</span><span class="stat-label">Roles Held</span></div>
+  <div class="stat-item"><span class="stat-number" data-target="2">0</span><span class="stat-label">Companies</span></div>
+  <div class="stat-item"><span class="stat-number" data-target="3">0</span><span class="stat-label">Languages Spoken</span></div>
+</div>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <p class="section-label reveal">Selected Work</p>
+  <h2 class="section-title reveal">Featured<br><span style="color:var(--red)">Projects</span></h2>
+  <div class="work-grid reveal">
+
+     <div class="project-card">
+      <div class="project-visual">
+        <div class="project-shots">
+          <img src="Assets/img/deezy-home.png" alt="DeezyCuts home page" loading="lazy" />
+          <img src="Assets/img/deezy-dashboard.png" alt="DeezyCuts admin dashboard" loading="lazy" />
+          <img src="Assets/img/deezy-signup.png" alt="DeezyCuts membership sign-up" loading="lazy" />
+          <img src="Assets/img/deezy-schedule.png" alt="DeezyCuts barber schedule" loading="lazy" />
+          <img src="Assets/img/deezy-platinum.png" alt="DeezyCuts Platinum membership" loading="lazy" />
+          <img src="Assets/img/deezy-memberships.png" alt="DeezyCuts memberships table" loading="lazy" />
+        </div>
+        <div class="project-overlay">
+          <div class="project-tags"><span class="project-tag">Website</span><span class="project-tag">Admin Dashboard</span><span class="project-tag">Figma</span></div>
+          <h3 class="project-name">DeezyCuts Website &amp; Admin</h3>
+          <p class="project-desc">Responsive booking website, memberships, and an admin dashboard for bookings, sales, barbers, and inventory.</p>
+        </div>
+        <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+
+    <a class="project-card" href="https://onemorelight.org.np" target="_blank" rel="noopener" aria-label="One More Light (opens live site)">
+      <div class="project-visual">
+        <div class="project-placeholder" style="background:linear-gradient(135deg,#0c0c0c,#181818);">
+          <span class="project-mockup">OML</span>
+        </div>
+        <div class="project-overlay">
+          <div class="project-tags"><span class="project-tag">Non-profit</span><span class="project-tag">Website</span><span class="project-tag">Live</span></div>
+          <h3 class="project-name">One More Light</h3>
+          <p class="project-desc">Website UI for One More Light Nepal, a non-profit focused on children’s education, empowerment, and protection.</p>
+        </div>
+        <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="project-placeholder" style="background:linear-gradient(135deg,#101010,#1c1c1c);">
+          <span class="project-mockup">VT</span>
+        </div>
+        <div class="project-overlay">
+          <div class="project-tags"><span class="project-tag">Website</span><span class="project-tag">Cybersecurity</span></div>
+          <h3 class="project-name">Vairav Tech Website</h3>
+          <p class="project-desc">Responsive website interfaces and navigation that communicate cybersecurity solutions, aligned with the brand.</p>
+        </div>
+        <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+
+    <a class="project-card" href="https://cybersathi.mysecondteacher.com.np" target="_blank" rel="noopener" aria-label="Cyber Sathi Nepal (opens live site)">
+      <div class="project-visual">
+        <div class="project-placeholder" style="background:linear-gradient(135deg,#0d0d0d,#191919);">
+          <span class="project-mockup">CS</span>
+        </div>
+        <div class="project-overlay">
+          <div class="project-tags"><span class="project-tag">E-learning</span><span class="project-tag">React</span><span class="project-tag">Live</span></div>
+          <h3 class="project-name">Cyber Sathi Nepal</h3>
+          <p class="project-desc">Design and frontend for a cybersecurity e-learning platform with video modules and training progress tracking.</p>
+        </div>
+        <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <p class="section-label reveal">How I Work</p>
+  <h2 class="section-title reveal">My Design<br>Process</h2>
+  <div class="process-grid">
+    <div class="process-card reveal">
+      <div class="process-num">01</div>
+      <h3 class="process-title">Discover</h3>
+      <p class="process-text">Deep user research, stakeholder interviews, and competitive analysis to uncover insights that drive design decisions.</p>
+    </div>
+    <div class="process-card reveal reveal-delay-1">
+      <div class="process-num">02</div>
+      <h3 class="process-title">Define</h3>
+      <p class="process-text">Synthesizing research into clear problem statements, user personas, and journey maps that guide the design direction.</p>
+    </div>
+    <div class="process-card reveal reveal-delay-2">
+      <div class="process-num">03</div>
+      <h3 class="process-title">Design</h3>
+      <p class="process-text">Iterative prototyping from wireframes to high-fidelity designs, testing and refining at every stage of the process.</p>
+    </div>
+    <div class="process-card reveal reveal-delay-3">
+      <div class="process-num">04</div>
+      <h3 class="process-title">Deliver</h3>
+      <p class="process-text">Pixel-perfect handoff with component libraries, design tokens, and documentation for seamless development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section">
+  <p class="section-label reveal">Expertise</p>
+  <h2 class="section-title reveal">Tools &amp;<br>Skills</h2>
+  <div class="tools-marquee-wrapper">
+    <div class="tools-track tools-track-1">
+      <div class="tool-chip"><span class="tool-dot"></span>Figma</div>
+      <div class="tool-chip"><span class="tool-dot"></span>PaintTool SAI</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Photoshop</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Illustrator</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Premiere Pro</div>
+      <div class="tool-chip"><span class="tool-dot"></span>After Effects</div>
+      <div class="tool-chip"><span class="tool-dot"></span>React</div>
+      <div class="tool-chip"><span class="tool-dot"></span>GitHub</div>
+      <div class="tool-chip"><span class="tool-dot"></span>GitLab</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Figma</div>
+      <div class="tool-chip"><span class="tool-dot"></span>PaintTool SAI</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Photoshop</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Illustrator</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Premiere Pro</div>
+      <div class="tool-chip"><span class="tool-dot"></span>After Effects</div>
+      <div class="tool-chip"><span class="tool-dot"></span>React</div>
+      <div class="tool-chip"><span class="tool-dot"></span>GitHub</div>
+      <div class="tool-chip"><span class="tool-dot"></span>GitLab</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Figma</div>
+      <div class="tool-chip"><span class="tool-dot"></span>PaintTool SAI</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Photoshop</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Illustrator</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Premiere Pro</div>
+      <div class="tool-chip"><span class="tool-dot"></span>After Effects</div>
+      <div class="tool-chip"><span class="tool-dot"></span>React</div>
+      <div class="tool-chip"><span class="tool-dot"></span>GitHub</div>
+      <div class="tool-chip"><span class="tool-dot"></span>GitLab</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Figma</div>
+      <div class="tool-chip"><span class="tool-dot"></span>PaintTool SAI</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Photoshop</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Illustrator</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Premiere Pro</div>
+      <div class="tool-chip"><span class="tool-dot"></span>After Effects</div>
+      <div class="tool-chip"><span class="tool-dot"></span>React</div>
+      <div class="tool-chip"><span class="tool-dot"></span>GitHub</div>
+      <div class="tool-chip"><span class="tool-dot"></span>GitLab</div>
+    </div>
+    <div class="tools-track tools-track-2">
+      <div class="tool-chip"><span class="tool-dot"></span>UI/UX Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Product Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>User Research</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Usability Testing</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Wireframing</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Prototyping</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Information Architecture</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Responsive Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Design Systems</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Frontend Development</div>
+      <div class="tool-chip"><span class="tool-dot"></span>UI/UX Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Product Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>User Research</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Usability Testing</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Wireframing</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Prototyping</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Information Architecture</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Responsive Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Design Systems</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Frontend Development</div>
+      <div class="tool-chip"><span class="tool-dot"></span>UI/UX Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Product Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>User Research</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Usability Testing</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Wireframing</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Prototyping</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Information Architecture</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Responsive Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Design Systems</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Frontend Development</div>
+      <div class="tool-chip"><span class="tool-dot"></span>UI/UX Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Product Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>User Research</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Usability Testing</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Wireframing</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Prototyping</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Information Architecture</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Responsive Design</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Design Systems</div>
+      <div class="tool-chip"><span class="tool-dot"></span>Frontend Development</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <p class="section-label reveal">About Me</p>
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="portrait-frame">
+        <div class="portrait-bg"></div>
+        <div class="portrait-inner"><span class="portrait-initials">SRS</span></div>
+        <div class="portrait-accent"></div>
+        <div class="portrait-label"><span>UI/UX Designer</span></div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <h2 class="section-title">The Mind<br><span style="color:var(--red)">Behind It</span></h2>
+      <p class="about-bio">I'm <strong>Shreejal Raj Shakya</strong>, a UI/UX designer from <strong>Lalitpur, Nepal</strong> with <strong>4+ years</strong> of experience across frontend development, software engineering, and product design.</p>
+      <p class="about-bio">Starting out in code gave me a practical eye for how interfaces get built. Today I turn product requirements into <strong>user flows, wireframes, prototypes, and high-fidelity designs</strong> — and work closely with developers so what ships matches what was designed.</p>
+      <a href="#contact" class="btn-primary">Work With Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-label label-center reveal" style="justify-content:center;">Get In Touch</p>
+  <h2 class="contact-title reveal">Let's Create<br><span class="outline">Something</span><br><span style="color:var(--red)">Great</span></h2>
+  <p class="contact-sub reveal">Based in Lalitpur, Nepal and open to new opportunities and creative challenges — have a project in mind? Let’s talk.</p>
+  <a href="mailto:shakyashreejal@gmail.com" class="contact-email reveal">shakyashreejal@gmail.com</a>
+  <div class="contact-socials reveal">
+    <a href="https://linkedin.com/in/shreejalrajshakya" class="social-link" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="tel:+9779813586705" class="social-link">+977 9813586705</a>
+    <a href="Shreejal_Raj_Shakya_CV.pdf" class="social-link" target="_blank" rel="noopener">Download CV</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Shreejal Raj Shakya. All rights reserved.</span>
+  <div class="footer-right">
+    <a href="#hero">Back to top</a>
+    <a href="Shreejal_Raj_Shakya_CV.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</footer>
+
+<script>
+// ── Custom Cursor ──────────────────────────────────────────────────────────
+const dot = document.getElementById('dot');
+const ring = document.getElementById('ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+
+(function animateRing() {
+  rx += (mx - rx) * 0.13;
+  ry += (my - ry) * 0.13;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+})();
+
+document.querySelectorAll('a,button,.process-card,.project-card,.social-link').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+});
+
+// ── Nav Scroll ─────────────────────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Scroll Reveal ──────────────────────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Counter ────────────────────────────────────────────────────────────────
+const counters = document.querySelectorAll('.stat-number[data-target]');
+const cObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = target / 55;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { el.textContent = target; clearInterval(timer); }
+      else el.textContent = Math.floor(current);
+    }, 28);
+    cObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => cObserver.observe(c));
+</script>
+</body>
+</html>
