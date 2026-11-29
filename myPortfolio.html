@@ -168,12 +168,64 @@ section { padding:var(--section-pad) var(--gutter); }
 .tool-chip { display:flex; align-items:center; gap:12px; padding:18px 32px; border-right:1px solid var(--gray-mid); white-space:nowrap; font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); }
 .tool-dot { width:6px; height:6px; background:var(--red); border-radius:50%; opacity:0.6; }
 
+/* ART */
+.art-section { background:#111; }
+.art-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(32px,5vw,72px); align-items:start; }
+.art-head { position:sticky; top:110px; }
+.art-head .section-title { font-size:clamp(2.6rem,4.2vw,3.8rem); margin-bottom:24px; }
+.art-intro { max-width:420px; font-size:0.95rem; line-height:1.85; color:var(--text-muted); margin:0 0 32px; }
+.art-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.art-item { position:relative; display:block; width:100%; aspect-ratio:4/5; padding:0; border:none; background:var(--gray); overflow:hidden; cursor:none; color:inherit; font:inherit; }
+.art-item img { display:block; width:100%; height:100%; object-fit:cover; transition:transform 0.7s cubic-bezier(.25,.46,.45,.94), filter 0.4s; }
+.art-item::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(8,8,8,0.55),transparent 45%); opacity:0; transition:opacity 0.4s; pointer-events:none; }
+.art-item:hover img, .art-item:focus-visible img { transform:scale(1.04); }
+.art-item:hover::after, .art-item:focus-visible::after { opacity:1; }
+.art-item:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.art-zoom { position:absolute; top:12px; right:12px; width:32px; height:32px; background:var(--red); clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); display:flex; align-items:center; justify-content:center; opacity:0; transform:scale(0.8); transition:all 0.3s; z-index:1; }
+.art-item:hover .art-zoom, .art-item:focus-visible .art-zoom { opacity:1; transform:scale(1); }
+.art-tag { position:absolute; left:12px; bottom:12px; z-index:1; font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--white); padding:4px 10px; background:rgba(8,8,8,0.78); border:1px solid rgba(255,255,255,0.18); }
+.art-extra { display:none; }
+.art-grid.expanded .art-extra { display:block; animation:fadeUp 0.6s both; }
+.art-more { display:flex; justify-content:flex-start; }
+.art-insta { display:inline-flex; align-items:center; gap:14px; margin-top:28px; padding:14px 18px 14px 14px; max-width:100%; border:1px solid var(--gray-mid); color:var(--white); text-decoration:none; cursor:none; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); transition:border-color 0.25s, background 0.25s, transform 0.25s; }
+.art-insta-icon { width:40px; height:40px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:var(--red); color:var(--white); clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); transition:background 0.25s; }
+.art-insta-text { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.art-insta-text small { font-family:var(--font-mono); font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); }
+.art-insta-text strong { font-family:var(--font-mono); font-weight:400; font-size:0.78rem; letter-spacing:0.06em; overflow-wrap:anywhere; }
+.art-insta-arrow { flex-shrink:0; color:var(--text-muted); transition:transform 0.25s, color 0.25s; }
+.art-insta:hover, .art-insta:focus-visible { border-color:var(--red); background:rgba(228,28,28,0.07); transform:translateY(-2px); }
+.art-insta:hover .art-insta-arrow, .art-insta:focus-visible .art-insta-arrow { transform:translate(2px,-2px); color:var(--white); }
+.art-insta:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+.art-more .btn-ghost { background:none; border:1px solid var(--gray-mid); padding:14px 28px; cursor:none; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); transition:all 0.2s; }
+.art-more .btn-ghost:hover { border-color:var(--red); background:rgba(228,28,28,0.07); }
+.art-more .btn-ghost svg { transition:transform 0.3s; }
+.art-more .btn-ghost[aria-expanded="true"] svg { transform:rotate(180deg); }
+.art-more .btn-ghost:hover svg { transform:translateY(3px); }
+.art-more .btn-ghost[aria-expanded="true"]:hover svg { transform:rotate(180deg) translateY(3px); }
+
+/* LIGHTBOX */
+.lightbox { position:fixed; inset:0; z-index:9000; background:rgba(8,8,8,0.96); display:flex; align-items:center; justify-content:center; padding:clamp(16px,4vw,56px); opacity:0; transition:opacity 0.3s; }
+.lightbox[hidden] { display:none; }
+.lightbox.open { opacity:1; }
+.lb-figure { margin:0; max-width:100%; max-height:100%; display:flex; align-items:center; justify-content:center; }
+.lb-figure img { max-width:100%; max-height:calc(100vh - clamp(32px,8vw,112px) - 28px); max-height:calc(100dvh - clamp(32px,8vw,112px) - 28px); width:auto; height:auto; object-fit:contain; display:block; box-shadow:0 20px 80px rgba(0,0,0,0.6); }
+.lb-btn { position:absolute; width:48px; height:48px; border:1px solid var(--gray-mid); background:rgba(17,17,17,0.85); color:var(--white); display:flex; align-items:center; justify-content:center; cursor:none; transition:all 0.2s; z-index:2; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); }
+.lb-btn:hover { border-color:var(--red); background:var(--red); }
+.lb-close { top:clamp(12px,2.5vw,28px); right:clamp(12px,2.5vw,28px); }
+.lb-prev { left:clamp(8px,2.5vw,28px); top:50%; transform:translateY(-50%); }
+.lb-next { right:clamp(8px,2.5vw,28px); top:50%; transform:translateY(-50%); }
+.lb-count { position:absolute; bottom:clamp(10px,2vw,20px); left:0; right:0; text-align:center; font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--text-muted); }
+body.lb-open { overflow:hidden; }
+@media (max-width:900px) { .art-layout { grid-template-columns:1fr; gap:28px; } .art-head { position:static; } .art-head .section-title { margin-bottom:16px; } .art-intro { margin-bottom:20px; } .art-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:560px) { .art-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .lb-btn { width:42px; height:42px; } .lb-prev { top:auto; bottom:12px; left:12px; transform:none; } .lb-next { top:auto; bottom:12px; right:12px; transform:none; } .lb-count { bottom:26px; } .lb-figure img { max-height:calc(100dvh - 160px); } }
+
 /* ABOUT */
-.about-section { background:#111; }
+.about-section { background:var(--black); }
 .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(48px,7vw,80px); align-items:center; }
 .portrait-frame { position:relative; aspect-ratio:3/4; max-width:400px; }
 .portrait-bg { position:absolute; inset:0; background:linear-gradient(135deg,var(--gray-mid),var(--black)); clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px)); }
 .portrait-inner { position:absolute; inset:2px; background:#1a1a1a; clip-path:polygon(0 0,calc(100% - 23px) 0,100% 23px,100% 100%,23px 100%,0 calc(100% - 23px)); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.portrait-img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
 .portrait-initials { font-family:var(--font-display); font-size:8rem; color:rgba(228,28,28,0.1); letter-spacing:0.1em; user-select:none; }
 .portrait-accent { position:absolute; top:-16px; right:-16px; width:80px; height:80px; border:2px solid var(--red); clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px)); }
 .portrait-label { position:absolute; bottom:-20px; left:-20px; background:var(--red); padding:12px 20px; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); }
@@ -183,7 +235,7 @@ section { padding:var(--section-pad) var(--gutter); }
 
 
 /* CONTACT */
-.contact-section { background:var(--black); position:relative; overflow:hidden; text-align:center; }
+.contact-section { background:#111; position:relative; overflow:hidden; text-align:center; }
 .contact-section::before { content:''; position:absolute; top:-200px; left:50%; transform:translateX(-50%); width:800px; height:800px; background:radial-gradient(circle,rgba(228,28,28,0.06) 0%,transparent 70%); pointer-events:none; }
 .contact-title { font-family:var(--font-display); font-size:clamp(4rem,10vw,9rem); line-height:0.9; margin-bottom:24px; }
 .contact-title .outline { -webkit-text-stroke:1px rgba(255,255,255,0.25); color:transparent; }
@@ -194,6 +246,9 @@ section { padding:var(--section-pad) var(--gutter); }
 .contact-email:hover::after { transform:scaleX(1); }
 .contact-socials { display:flex; justify-content:center; gap:12px 16px; margin-top:clamp(40px,5vw,60px); flex-wrap:wrap; }
 .social-link { font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; padding:12px 24px; border:1px solid var(--gray-mid); clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); transition:all 0.2s; cursor:none; }
+.social-link { display:inline-flex; align-items:center; gap:10px; }
+.social-icon { flex-shrink:0; transition:color 0.2s, transform 0.2s; }
+.social-link:hover .social-icon { color:var(--red); transform:translateY(-1px); }
 .social-link:hover { color:var(--white); border-color:var(--red); background:rgba(228,28,28,0.08); }
 
 /* FOOTER */
@@ -274,6 +329,7 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
     <li><a href="#process">Process</a></li>
+    <li><a href="#art">Art</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -492,6 +548,90 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
   </div>
 </section>
 
+<!-- ART -->
+<section class="art-section" id="art">
+  <div class="art-layout">
+    <div class="art-head">
+  <p class="section-label reveal">Creative Side</p>
+  <h2 class="section-title reveal">Art &amp;<br><span style="color:var(--red)">Illustration</span></h2>
+  <p class="art-intro reveal">Digital illustrations and portraits I make outside of UI work: where I experiment with colour, character, and storytelling.</p>
+  <div class="art-more reveal">
+    <button type="button" class="btn-ghost" id="artToggle" aria-expanded="false" aria-controls="artGrid">
+      <span id="artToggleLabel">View all 11 pieces</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <a class="art-insta reveal" href="https://www.instagram.com/shreejal.s_art_adventure/" target="_blank" rel="noopener noreferrer" aria-label="Follow my art on Instagram, @shreejal.s_art_adventure (opens in a new tab)">
+    <span class="art-insta-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>
+    </span>
+    <span class="art-insta-text"><small>Follow my art on Instagram</small><strong>@shreejal.s_art_adventure</strong></span>
+    <svg class="art-insta-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H6M13 3v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+    </div>
+  <div class="art-grid reveal" id="artGrid">
+      <button type="button" class="art-item" data-full="Assets/img/arts/full/space.jpg" data-index="0" aria-label="Open artwork 1 of 11">
+        <img src="Assets/img/arts/space.jpg" width="720" height="900" alt="Astronaut holding the Earth beneath a UFO beam, with planets and a rocket" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item" data-full="Assets/img/arts/full/pri.jpg" data-index="1" aria-label="Open artwork 2 of 11">
+        <img src="Assets/img/arts/pri.jpg" width="720" height="900" alt="Illustrated portrait of a woman with wavy dark hair and tortoiseshell sunglasses" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item" data-full="Assets/img/arts/full/khwas.jpg" data-index="2" aria-label="Open artwork 3 of 11">
+        <img src="Assets/img/arts/khwas.jpg" width="720" height="900" alt="Illustrated portrait of a man in a navy suit" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item" data-full="Assets/img/arts/full/roj.jpg" data-index="3" aria-label="Open artwork 4 of 11">
+        <img src="Assets/img/arts/roj.jpg" width="720" height="900" alt="Motorcycle rider in red and black gear giving a thumbs up" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item" data-full="Assets/img/arts/full/asih.jpg" data-index="4" aria-label="Open artwork 5 of 11">
+        <img src="Assets/img/arts/asih.jpg" width="720" height="900" alt="Illustrated portrait of a smiling woman in traditional dress with a red-bordered white sari and gold jewellery" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item" data-full="Assets/img/arts/full/bobcutgirl.jpg" data-index="5" aria-label="Open artwork 6 of 11">
+        <img src="Assets/img/arts/bobcutgirl.jpg" width="720" height="900" alt="Fashion illustration of a woman with a bob cut in a lilac sweater, blue jeans and Vans sneakers" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item art-extra" data-full="Assets/img/arts/full/sha.jpg" data-index="6" aria-label="Open artwork 7 of 11">
+        <img src="Assets/img/arts/sha.jpg" width="720" height="900" alt="Illustrated portrait of a man in a green jacket sitting on a blue Royal Enfield, holding a helmet" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item art-extra" data-full="Assets/img/arts/full/mani.jpg" data-index="7" aria-label="Open artwork 8 of 11">
+        <img src="Assets/img/arts/mani.jpg" width="720" height="900" alt="Illustration of a woman in a blue denim jacket with a black backpack taking a mirror selfie" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item art-extra" data-full="Assets/img/arts/full/ros.jpg" data-index="8" aria-label="Open artwork 9 of 11">
+        <img src="Assets/img/arts/ros.jpg" width="720" height="900" alt="Illustrated portrait of a smiling woman in a mustard top and black trousers on stone steps" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item art-extra" data-full="Assets/img/arts/full/liberty.jpg" data-index="9" aria-label="Open artwork 10 of 11">
+        <img src="Assets/img/arts/liberty.jpg" width="720" height="900" alt="Statue of Liberty inspired illustration of a woman taking a selfie" loading="lazy" decoding="async" />
+        <span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="art-item art-extra" data-full="Assets/img/arts/full/ome.jpg" data-index="10" aria-label="Open artwork 11 of 11">
+        <img src="Assets/img/arts/ome.jpg" width="720" height="720" alt="Fan art collage of cartoon characters taking a selfie together" loading="lazy" decoding="async" />
+        <span class="art-tag">Fan art</span><span class="art-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+  </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer" hidden>
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous artwork">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next artwork">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <figure class="lb-figure"><img id="lbImg" src="" alt="" /></figure>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
 <!-- ABOUT -->
 <section class="about-section" id="about">
   <p class="section-label reveal">About Me</p>
@@ -499,7 +639,7 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
     <div class="reveal">
       <div class="portrait-frame">
         <div class="portrait-bg"></div>
-        <div class="portrait-inner"><span class="portrait-initials">SRS</span></div>
+        <div class="portrait-inner"><img class="portrait-img" src="Assets/img/srs.jpg" width="900" height="1200" alt="Portrait of Shreejal Raj Shakya wearing sunglasses and a cream shirt" loading="lazy" decoding="async" /></div>
         <div class="portrait-accent"></div>
         <div class="portrait-label"><span>UI/UX Designer</span></div>
       </div>
@@ -520,9 +660,10 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
   <p class="contact-sub reveal">Based in Lalitpur, Nepal and open to new opportunities and creative challenges — have a project in mind? Let’s talk.</p>
   <a href="mailto:shakyashreejal@gmail.com" class="contact-email reveal">shakyashreejal@gmail.com</a>
   <div class="contact-socials reveal">
-    <a href="https://linkedin.com/in/shreejalrajshakya" class="social-link" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="tel:+9779813586705" class="social-link">+977 9813586705</a>
-    <a href="Shreejal_Raj_Shakya_CV.pdf" class="social-link" target="_blank" rel="noopener">Download CV</a>
+    <a href="https://linkedin.com/in/shreejalrajshakya" class="social-link" target="_blank" rel="noopener"><svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+    <a href="https://www.instagram.com/shreeeeeeeeeeeeeeeeeeeeeeeejal/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram, @shreeeeeeeeeeeeeeeeeeeeeeeejal (opens in a new tab)"><svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</a>
+    <a href="https://wa.me/9779813586705" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Message me on WhatsApp (opens in a new tab)"><svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><g transform="translate(6.6 6.6) scale(0.45)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></svg>WhatsApp</a>
+    <a href="Assets/file/Shreejal Raj Shakya - CV.pdf" class="social-link" target="_blank" rel="noopener"><svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download CV</a>
   </div>
 </section>
 
@@ -531,7 +672,6 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
   <span class="footer-copy">© 2026 Shreejal Raj Shakya. All rights reserved.</span>
   <div class="footer-right">
     <a href="#hero">Back to top</a>
-    <a href="Shreejal_Raj_Shakya_CV.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
 </footer>
 
@@ -590,6 +730,72 @@ const cObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.5 });
 counters.forEach(c => cObserver.observe(c));
+// Art gallery + lightbox
+(function () {
+  const grid = document.getElementById('artGrid');
+  const toggle = document.getElementById('artToggle');
+  const label = document.getElementById('artToggleLabel');
+  const items = [...document.querySelectorAll('.art-item')];
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lbImg');
+  const count = document.getElementById('lbCount');
+  if (!grid || !box) return;
+  const total = items.length;
+  let idx = 0, lastFocus = null;
+
+  toggle.addEventListener('click', () => {
+    const open = grid.classList.toggle('expanded');
+    toggle.setAttribute('aria-expanded', open);
+    label.textContent = open ? 'Show less' : 'View all ' + total + ' pieces';
+    if (!open) document.getElementById('art').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function show(i) {
+    idx = (i + total) % total;
+    const it = items[idx];
+    img.src = it.dataset.full;
+    img.alt = it.querySelector('img').alt;
+    count.textContent = (idx + 1) + ' / ' + total;
+  }
+  function open(i) {
+    lastFocus = document.activeElement;
+    show(i);
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add('open'));
+    document.body.classList.add('lb-open');
+    document.getElementById('lbClose').focus();
+  }
+  function close() {
+    box.classList.remove('open');
+    document.body.classList.remove('lb-open');
+    setTimeout(() => { box.hidden = true; img.src = ''; }, 300);
+    if (lastFocus) lastFocus.focus();
+  }
+  items.forEach((it, i) => it.addEventListener('click', () => open(i)));
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('lbNext').addEventListener('click', () => show(idx + 1));
+  box.addEventListener('click', e => { if (e.target === box || e.target.classList.contains('lb-figure')) close(); });
+  document.addEventListener('keydown', e => {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let sx = 0;
+  box.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(dx < 0 ? idx + 1 : idx - 1);
+  }, { passive: true });
+
+  // cursor ring hover for gallery controls
+  const ring = document.getElementById('ring');
+  if (ring) document.querySelectorAll('.art-item,.lb-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+  });
+})();
 </script>
 </body>
 </html>
