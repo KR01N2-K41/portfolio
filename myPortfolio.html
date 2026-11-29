@@ -107,16 +107,10 @@ section { padding:var(--section-pad) var(--gutter); }
 
 /* WORK */
 .work-section { background:var(--black); }
-.work-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:2px; }
+.work-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
 .project-card { position:relative; overflow:hidden; background:var(--gray); cursor:none; color:inherit; text-decoration:none; }
-.project-card:nth-child(1) { grid-column:span 8; }
-.project-card:nth-child(2) { grid-column:span 4; }
-.project-card:nth-child(3) { grid-column:span 4; }
-.project-card:nth-child(4) { grid-column:span 8; }
 .project-card { display:flex; flex-direction:column; }
-.project-visual { aspect-ratio:4/3; position:relative; overflow:hidden; flex:1; }
-.project-card:nth-child(2) .project-visual,
-.project-card:nth-child(3) .project-visual { aspect-ratio:auto; }
+.project-visual { aspect-ratio:4/5; position:relative; overflow:hidden; flex:1; }
 .project-shots { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; background:#0a0a0a; }
 .project-shots img { width:100%; height:100%; min-height:0; object-fit:cover; object-position:top left; border-radius:3px; display:block; transition:transform 0.6s cubic-bezier(.25,.46,.45,.94); }
 .project-shots img:nth-child(3) { object-position:50% 38%; }
@@ -128,6 +122,17 @@ section { padding:var(--section-pad) var(--gutter); }
 .project-card:nth-child(2) .project-placeholder { background:linear-gradient(135deg,#0c0c0c,#141414); }
 .project-card:nth-child(3) .project-placeholder { background:linear-gradient(135deg,#101010,#181818); }
 .project-card:nth-child(4) .project-placeholder { background:linear-gradient(135deg,#0d0d0d,#151515); }
+.project-brand { background:radial-gradient(ellipse at 50% 38%, rgba(241,93,47,0.14), transparent 60%), linear-gradient(135deg,#0b1722,#0a0f14) !important; }
+.project-brand { align-items:center; padding-bottom:34%; }
+.project-card .project-brand .project-logo { width:auto; max-width:68%; height:88px; margin-bottom:0; object-fit:contain; }
+.project-brand-oml { background:radial-gradient(ellipse at 50% 38%, rgba(60,120,190,0.18), transparent 62%), linear-gradient(135deg,#0b1722,#0a0f14) !important; }
+.project-brand-cs { background:radial-gradient(ellipse at 50% 40%, rgba(78,163,210,0.16), transparent 62%), linear-gradient(135deg,#0b1722,#0a0f14) !important; }
+.project-logo.project-logo-cs { width:min(48%,340px); margin-bottom:34%; }
+.project-brand-dz { background:radial-gradient(ellipse at 50% 40%, rgba(201,162,74,0.13), transparent 62%), linear-gradient(135deg,#101010,#070707) !important; }
+.project-logo.project-logo-dz { width:min(30%,260px); margin-bottom:26%; }
+.project-logo.project-logo-oml { width:min(62%,250px); margin-bottom:56%; }
+.project-logo { width:min(64%,260px); height:auto; display:block; margin-bottom:56%; transition:transform 0.6s cubic-bezier(.25,.46,.45,.94); }
+.project-card:hover .project-logo { transform:scale(1.05); }
 .project-mockup { font-family:var(--font-display); font-size:clamp(2.5rem,5.5vw,5.5rem); color:rgba(228,28,28,0.07); letter-spacing:0.1em; user-select:none; }
 .project-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(8,8,8,0.97) 0%,rgba(8,8,8,0.3) 50%,transparent 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(20px,2.5vw,32px); transform:translateY(8px); transition:transform 0.4s cubic-bezier(.25,.46,.45,.94); }
 .project-card:hover .project-overlay { transform:translateY(0); }
@@ -212,6 +217,20 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
 .label-center { justify-content:center; }
 .label-center::after { display:none; }
 
+/* FEATURED PROJECTS RESPONSIVE */
+@media (min-width:1101px) {
+  .project-name { font-size:clamp(1.4rem,1.9vw,1.9rem); }
+  .project-overlay { padding:20px; }
+}
+@media (min-width:901px) {
+  .project-card .project-brand .project-logo.project-logo-dz { height:120px; }
+  .project-card .project-brand .project-logo.project-logo-cs { height:76px; }
+}
+@media (max-width:1100px) {
+  .work-grid { grid-template-columns:repeat(2,1fr); }
+  .project-visual { aspect-ratio:4/3; }
+}
+
 /* MOBILE */
 @media (max-width:900px) {
   nav { padding-top:18px; padding-bottom:18px; }
@@ -222,13 +241,19 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
   .stat-item:nth-child(even) { border-right:none; }
   .stat-item:nth-child(-n+4) { border-bottom:1px solid var(--gray-mid); }
   .stat-item:last-child { grid-column:span 2; padding-left:0; }
-  .work-grid { grid-template-columns:1fr; }
   .project-card:nth-child(n) { grid-column:span 1 !important; }
   .project-card:nth-child(n) .project-visual { aspect-ratio:4/3; }
+  .project-logo.project-logo-cs { width:min(52%,300px); margin-bottom:40%; }
+  .project-card .project-brand { align-items:flex-start; padding-top:18px; }
+  .project-card .project-brand .project-logo { width:auto; max-width:64%; height:72px; margin-bottom:0; object-fit:contain; }
+  .project-card .project-brand .project-logo.project-logo-dz { height:54px; }
   .process-grid { grid-template-columns:1fr 1fr; }
   .about-grid { grid-template-columns:1fr; }
   .hero-scroll { display:none; }
   footer { flex-direction:column; gap:20px; text-align:center; }
+}
+@media (max-width:640px) {
+  .work-grid { grid-template-columns:1fr; }
 }
 @media (max-width:560px) {
   .process-grid { grid-template-columns:1fr; }
@@ -293,15 +318,10 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
   <h2 class="section-title reveal">Featured<br><span style="color:var(--red)">Projects</span></h2>
   <div class="work-grid reveal">
 
-     <div class="project-card">
+    <div class="project-card">
       <div class="project-visual">
-        <div class="project-shots">
-          <img src="Assets/img/deezy-home.png" alt="DeezyCuts home page" loading="lazy" />
-          <img src="Assets/img/deezy-dashboard.png" alt="DeezyCuts admin dashboard" loading="lazy" />
-          <img src="Assets/img/deezy-signup.png" alt="DeezyCuts membership sign-up" loading="lazy" />
-          <img src="Assets/img/deezy-schedule.png" alt="DeezyCuts barber schedule" loading="lazy" />
-          <img src="Assets/img/deezy-platinum.png" alt="DeezyCuts Platinum membership" loading="lazy" />
-          <img src="Assets/img/deezy-memberships.png" alt="DeezyCuts memberships table" loading="lazy" />
+        <div class="project-placeholder project-brand project-brand-dz">
+          <img class="project-logo project-logo-dz" src="Assets/img/deezycuts-logo.png" alt="Deezy Cuts" />
         </div>
         <div class="project-overlay">
           <div class="project-tags"><span class="project-tag">Website</span><span class="project-tag">Admin Dashboard</span><span class="project-tag">Figma</span></div>
@@ -314,8 +334,8 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
 
     <a class="project-card" href="https://onemorelight.org.np" target="_blank" rel="noopener" aria-label="One More Light (opens live site)">
       <div class="project-visual">
-        <div class="project-placeholder" style="background:linear-gradient(135deg,#0c0c0c,#181818);">
-          <span class="project-mockup">OML</span>
+        <div class="project-placeholder project-brand project-brand-oml">
+          <img class="project-logo project-logo-oml" src="Assets/img/onemorelight-logo.png" alt="One More Light" />
         </div>
         <div class="project-overlay">
           <div class="project-tags"><span class="project-tag">Non-profit</span><span class="project-tag">Website</span><span class="project-tag">Live</span></div>
@@ -328,8 +348,8 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
 
     <div class="project-card">
       <div class="project-visual">
-        <div class="project-placeholder" style="background:linear-gradient(135deg,#101010,#1c1c1c);">
-          <span class="project-mockup">VT</span>
+        <div class="project-placeholder project-brand">
+          <img class="project-logo" src="Assets/img/vairav-logo.svg" alt="Vairav Tech" />
         </div>
         <div class="project-overlay">
           <div class="project-tags"><span class="project-tag">Website</span><span class="project-tag">Cybersecurity</span></div>
@@ -342,8 +362,8 @@ footer { background:var(--black); border-top:1px solid var(--gray-mid); padding:
 
     <a class="project-card" href="https://cybersathi.mysecondteacher.com.np" target="_blank" rel="noopener" aria-label="Cyber Sathi Nepal (opens live site)">
       <div class="project-visual">
-        <div class="project-placeholder" style="background:linear-gradient(135deg,#0d0d0d,#191919);">
-          <span class="project-mockup">CS</span>
+        <div class="project-placeholder project-brand project-brand-cs">
+          <img class="project-logo project-logo-cs" src="Assets/img/cybersathi-logo.svg" alt="Cyber Sathi Nepal" />
         </div>
         <div class="project-overlay">
           <div class="project-tags"><span class="project-tag">E-learning</span><span class="project-tag">React</span><span class="project-tag">Live</span></div>
